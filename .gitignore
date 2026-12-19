@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+vendor/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+.vscode/
+evidence/*.log
+config/fuxa-runtime/
+node_modules/

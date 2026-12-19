@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.st text eol=lf
+*.in text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.fuxap text eol=lf
+*.csv text eol=lf
+*.png binary

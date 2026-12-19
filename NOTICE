@@ -1,0 +1,12 @@
+Project sources in this repository: MIT License, copyright 2026 tavysmikael.
+
+Third-party software is downloaded separately from official repositories/images:
+- OpenPLC Runtime v3: GPL-3.0, Thiago Alves and contributors.
+- OpenPLC Editor / Beremiz: GPL/LGPL as specified in upstream COPYING files.
+- MatIEC: GPL-3.0 as specified upstream.
+- FUXA: MIT, frangoteam and contributors.
+- Python, pymodbus, lxml, pytest, Ruff, Playwright and container base images:
+  their respective upstream licenses.
+
+Pinned revisions/digests: config/versions.json, requirements.txt, package-lock.json.
+No third-party source tree or compiled runtime binary is committed here.
