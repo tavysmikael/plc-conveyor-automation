@@ -5,7 +5,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 build/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 evidence/*.log
 config/fuxa-runtime/
 node_modules/

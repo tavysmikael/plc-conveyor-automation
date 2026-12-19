@@ -1,0 +1,69 @@
+name: Validate virtual conveyor
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
+      - run: python -m ruff check . --exclude vendor
+      - run: python -m pytest -q -m 'not integration'
+  openplc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/bootstrap.py
+      - run: python scripts/build_plc.py && python scripts/build_hmi.py
+      - name: Verify generated sources match reviewed project
+        run: git diff --exit-code -- plc/project.xml plc/generated/conveyor.st config/io.csv hmi/conveyor.fuxap
+      - run: docker compose up -d --build openplc
+      - run: python -m scripts.wait_plc
+      - name: Real OpenPLC acceptance scenarios
+        env:
+          RUN_OPENPLC_TESTS: '1'
+        run: python -m pytest -q tests/test_openplc.py --junitxml=build/openplc.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Start virtual plant and FUXA
+        run: docker compose --profile demo up -d --build
+      - run: python scripts/import_hmi.py
+      - run: npm ci && npx playwright install --with-deps chromium
+      - name: Browser to PLC to plant to HMI
+        run: npm run test:hmi
+      - name: Communication loss indications and controlled restart
+        run: npm run test:hmi-comms
+      - if: always()
+        run: mkdir -p build && docker compose logs --no-color > build/runtime.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openplc-results
+          path: build/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hmi-evidence
+          path: evidence/
+      - if: always()
+        run: docker compose --profile demo down
