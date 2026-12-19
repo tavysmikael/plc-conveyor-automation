@@ -1,0 +1,8 @@
+.git
+.venv
+vendor
+build
+.pytest_cache
+.ruff_cache
+evidence
+node_modules

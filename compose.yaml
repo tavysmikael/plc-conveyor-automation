@@ -1,0 +1,46 @@
+services:
+  openplc:
+    build:
+      context: ./vendor/OpenPLC_v3
+    image: conveyor-openplc-base:local
+    entrypoint: ["bash", "/runtime-entry.sh"]
+    environment:
+      PLC_PROGRAM: ${PLC_PROGRAM:-generated/conveyor.st}
+    volumes:
+      - ./plc:/project/plc:ro
+      - ./scripts/runtime-entry.sh:/runtime-entry.sh:ro
+    ports:
+      - "127.0.0.1:1502:502"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1',502),1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+      start_period: 15s
+    stop_grace_period: 5s
+
+  simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.simulator
+    environment:
+      PLC_HOST: openplc
+      PLC_PORT: "502"
+    depends_on:
+      openplc:
+        condition: service_healthy
+    profiles: [demo]
+
+  fuxa:
+    image: frangoteam/fuxa:1.2.9@sha256:d3336d987826276eebb81f11e000c1ce6401ba0995bf137604b03c30ed4c895b
+    ports:
+      - "127.0.0.1:1881:1881"
+    volumes:
+      - fuxa-data:/usr/src/app/FUXA/server/_appdata
+    depends_on:
+      openplc:
+        condition: service_healthy
+    profiles: [demo]
+
+volumes:
+  fuxa-data:

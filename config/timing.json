@@ -1,0 +1,11 @@
+{
+  "scan_ms": 20,
+  "poll_s": 0.05,
+  "heartbeat_ms": 1200,
+  "classification_ms": 3500,
+  "exit_ms": 4500,
+  "actuator_ms": 1200,
+  "clear_ms": 1800,
+  "speed_m_s": 0.5,
+  "actuator_travel_s": 0.25
+}
