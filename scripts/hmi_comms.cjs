@@ -9,11 +9,17 @@ async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
   const visible = id => expect(page.locator('#'+id)).toBeVisible({timeout:20000});
-  const click = name => page.getByRole('button',{name,exact:true}).click();
+  const click = async name => {
+    const before = Number(await page.locator('#VAL_ScanCounter text').textContent());
+    await page.getByRole('button',{name,exact:true}).click();
+    await expect.poll(async () => (Number(await page.locator('#VAL_ScanCounter text').textContent()) - before + 65536) % 65536,
+                      {timeout:10000}).toBeGreaterThanOrEqual(10);
+  };
   const evidence = path.join(__dirname,'..','evidence');
   const report = {scenarios:[]};
   try {
     await page.goto('http://127.0.0.1:1881',{waitUntil:'networkidle'});
+    await expect(page.locator('#VAL_ScanCounter text')).toHaveText(/^\d+$/, {timeout:15000});
     await visible('TEXT_HeartbeatStatus_1');
     await click('REARME');
     await visible('TEXT_Recovery_0');

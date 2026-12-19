@@ -263,8 +263,10 @@ docker compose --profile demo up -d --build
 npm ci
 npx playwright install chromium
 npm run test:hmi
+npm run test:hmi-comms
 ```
 
+O teste de comunicação interrompe e restaura somente os serviços desta bancada.
 No runner Ubuntu, a instalação do navegador usa `npx playwright install
 --with-deps chromium`. O workflow executa lint, testes Python, exportação LD/ST,
 build OpenPLC, cenários reais e cliques FUXA; publica JUnit, logs e capturas.

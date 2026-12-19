@@ -106,6 +106,8 @@ PROGRAM Conveyor
   EdgeB := (ExitB <> 0) AND NOT WasExitB;
   Clean := (Empty = 1) AND (Entry = 0) AND (ClassPresence = 0) AND
            (ExitA = 0) AND (ExitB = 0) AND (AtHome = 1) AND (AtB = 0);
+  PositionOK := ((Destination = 1) AND (AtHome = 1) AND (AtB = 0)) OR
+                ((Destination = 2) AND (AtB = 1) AND (AtHome = 0));
 
   (* Timers use IEC time, not a count of communications updates. *)
   ClassTimer(IN := (Line = 1) AND (PieceStep = 10), PT := T#3500ms);
@@ -129,6 +131,7 @@ PROGRAM Conveyor
   ELSIF (Line = 1) AND ((PieceStep = 30) OR (PieceStep = 40)) AND
         (((Destination = 1) AND (ExitB <> 0)) OR
          ((Destination = 2) AND (ExitA <> 0))) THEN NewFault := 7;
+  ELSIF (Line = 1) AND ((PieceStep = 30) OR (PieceStep = 40)) AND NOT PositionOK THEN NewFault := 6;
   ELSIF ClassTimer.Q THEN NewFault := 4;
   ELSIF ExitTimer.Q THEN NewFault := 5;
   ELSIF ActTimer.Q THEN NewFault := 6;
@@ -181,13 +184,7 @@ PROGRAM Conveyor
     IF Alarm = 0 THEN Alarm := NewFault; END_IF;
     Line := 2; Recovery := 1;
   END_IF;
-  (* Loss of required position stops transport in this very scan. *)
-  PositionOK := ((Destination = 1) AND (AtHome = 1) AND (AtB = 0)) OR
-                ((Destination = 2) AND (AtB = 1) AND (AtHome = 0));
-  IF (Line = 1) AND ((PieceStep = 30) OR (PieceStep = 40)) AND NOT PositionOK THEN
-    IF Alarm = 0 THEN Alarm := 6; END_IF;
-    Line := 2; Recovery := 1;
-  END_IF;
+  (* Position faults are evaluated before the sequence, including confirmation/counting. *)
   MotorRequest := (PieceStep = 10) OR (PieceStep = 30) OR (PieceStep = 40);
   DiverterRequest := Destination = 2;
   DiverterWindow := (PieceStep = 20) OR (PieceStep = 30) OR (PieceStep = 40);

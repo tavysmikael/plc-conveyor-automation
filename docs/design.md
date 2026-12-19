@@ -13,8 +13,8 @@ Ordem dentro da tarefa Main de 20 ms, prioridade 0, instância Inst0:
 
 1. Consumir comandos, atualizar supervisão do heartbeat e bordas de sensores.
 2. Chamar `PermissivesLD`: emergência simulada liberada E heartbeat saudável.
-3. Avaliar falhas, prioridade de parada e sequência ST.
-4. Verificar posição esperada novamente durante transporte/liberação da peça.
+3. Avaliar falhas e posição esperada antes de qualquer avanço/contagem.
+4. Aplicar prioridade de parada e executar a sequência ST somente sem falha.
 5. Chamar `OutputsLD`: permissivo E linha operando E ausência de falha E solicitação;
    o desviador exige também a janela de desvio.
 6. Publicar espelhos e salvar bordas para o próximo ciclo.
@@ -77,6 +77,8 @@ retoma após confirmação de posição. O repouso também é exigido para A.
 Toda falha trava Line=2 e desliga ambas as saídas. Etapa 40 ignora novas bordas da
 mesma saída para contagem: a única transição que conta é 30 → 40. Total=A+B.
 Falha posterior de liberação/retorno não desfaz uma confirmação válida.
+Perda de posição e confirmação recebidas na mesma atualização geram alarme 6
+antes de contar: o teste de regressão injeta ambos os sinais no mesmo FC16.
 
 Parada normal no meio do ciclo desliga as saídas, preserva peça/etapa/contadores
 e seta Recovery=1. Não é uma pausa retomável. Corrigir causas, usar **Remover peça /

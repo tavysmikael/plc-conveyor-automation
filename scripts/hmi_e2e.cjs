@@ -11,7 +11,14 @@ async function main() {
   const report = {runtime: 'real OpenPLC v3 + native FUXA 1.2.9', scenarios: [], browserErrors: errors};
   const output = path.join(__dirname, '..', 'evidence');
   fs.mkdirSync(output, {recursive:true});
-  const button = label => page.getByRole('button', {name:label, exact:true}).click();
+  const button = async label => {
+    const before = Number(await page.locator('#VAL_ScanCounter text').textContent());
+    await page.getByRole('button', {name:label, exact:true}).click();
+    // Wait for fresh PLC scans, not a cached state label that was already true.
+    // In particular Reset+Start in one scan is intentionally rejected by the PLC.
+    await expect.poll(async () => (Number(await page.locator('#VAL_ScanCounter text').textContent()) - before + 65536) % 65536,
+                      {timeout:10000}).toBeGreaterThanOrEqual(10);
+  };
   const visible = (id, timeout=10000) => expect(page.locator('#'+id)).toBeVisible({timeout});
   const count = tag => page.locator('#VAL_'+tag+' text');
   const settle = async () => {

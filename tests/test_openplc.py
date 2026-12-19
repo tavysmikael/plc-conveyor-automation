@@ -222,3 +222,17 @@ def test_correct_exit_cannot_repeat_count_during_release(bench):
         bench.sim.plant.held_a = True
         bench.settle(.06)
     assert bench.link.status()['total'] == before + 1
+
+
+def test_position_loss_has_priority_over_same_scan_exit_confirmation(bench):
+    before = bench.link.status()['total']
+    bench.start()
+    bench.piece('B')
+    bench.wait(lambda s: s['step'] == 30)
+    # Physical piece has passed the junction, but feedback is lost in the
+    # same sensor update that supplies the expected exit confirmation.
+    bench.sim.plant.position = 2.2
+    bench.sim.plant.route_b = True
+    bench.sim.plant.diverter_position = 0.0
+    bench.fault(6)
+    assert bench.link.status()['total'] == before

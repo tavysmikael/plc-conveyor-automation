@@ -16,8 +16,8 @@ Python local 3.9.6 e Python do simulador em contêiner 3.12.11. OpenPLC v3 revis
 | Parser e PLCGenerator oficiais | PLCopen XML validado, redes LD exportadas sem erros/avisos |
 | MatIEC e runtime oficial | C gerado, compilado, núcleo OpenPLC executando tarefa de 20 ms |
 | Modelo Python | 7 testes unitários passaram |
-| Integração IEC real | 14 cenários passaram; sem servidor Modbus substituto |
-| Suíte completa local final | **21 passed in 80.34s**; [JUnit](pytest-results.xml) |
+| Integração IEC real | 15 cenários passaram; sem servidor Modbus substituto |
+| Suíte completa local final | **22 passed in 84.20s**; [JUnit](pytest-results.xml), incluindo regressão de simultaneidade |
 | Lint e sintaxe | Ruff e compileall passaram |
 | Docker Compose | config validada; build/start de OpenPLC, planta e FUXA executados |
 | IHM exportada | importada na instância FUXA real; 61 widgets nativos e tags dinâmicas |
@@ -59,6 +59,12 @@ saída incorreta, sensor mantido/confirmado repetidamente, timeouts de leitura e
 saída, falha de atuação/retorno do desviador, primeira causa, emergência com peça
 retida, heartbeat e ausência de partida automática, parada normal/remoção,
 entrada inesperada e saída já ativa bloqueando partida.
+O 15º cenário IEC cobre perda de posição junto com confirmação de saída na mesma
+atualização. Antes da correção, reproduziu contagem 5 em vez de 4; a avaliação
+da posição foi movida para antes do sequenciador/contagem e o teste foi mantido.
+Os testes de navegador aguardam avanço do ScanCounter entre comandos, evitando
+usar uma indicação de rearme já presente no cache como confirmação de um novo
+comando. Rearme e partida simultâneos são intencionalmente rejeitados pelo CLP.
 
 ## Limites da evidência
 
@@ -74,11 +80,17 @@ entrada inesperada e saída já ativa bloqueando partida.
 ## Entrega GitHub
 
 Base `main` criada a partir do repositório vazio com commit de inicialização.
-Implementação será entregue em uma PR integrada porque controle, mapa, planta e
-IHM partilham um contrato único; os commits separam controle e supervisão.
+Entrega pela [PR #1](https://github.com/tavysmikael/plc-conveyor-automation/pull/1),
+integrada porque controle, mapa, planta e IHM partilham um contrato único; os
+commits separam controle e supervisão.
 Regras consultadas: nenhuma ruleset aplicável e branch sem proteção; nenhuma
 configuração foi alterada. A autenticação disponível do Git foi utilizada em
 memória para a API, sem persistir/exibir o segredo.
 
-Status remoto será registrado após a execução da PR. Até lá, testes locais não
-devem ser interpretados como execução bem-sucedida da CI GitHub.
+A [primeira execução remota](https://github.com/tavysmikael/plc-conveyor-automation/actions/runs/50511216247)
+passou nos três jobs, incluindo OpenPLC real e IHM em Ubuntu 24.04/amd64. Ela
+precede a regressão adicional de simultaneidade. Os checks da versão final e o
+estado de integração estão na [PR/checks](https://github.com/tavysmikael/plc-conveyor-automation/pull/1/checks)
+e no [histórico da CI](https://github.com/tavysmikael/plc-conveyor-automation/actions/workflows/ci.yml).
+O merge é condicionado aos checks da revisão mais recente; resultados locais
+ou de revisão anterior não os substituem.
