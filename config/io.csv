@@ -1,0 +1,40 @@
+tag,type,direction,owner,iec,table,client_index,initial,description
+Entry,UINT,entrada,Python,%MW0,holding,1024,0,Presença na entrada
+ClassPresence,UINT,entrada,Python,%MW1,holding,1025,0,Presença que valida a leitura do tipo
+TypeB,UINT,entrada,Python,%MW2,holding,1026,0,1=tipo B; capturar somente com ClassPresence
+ExitA,UINT,entrada,Python,%MW3,holding,1027,0,Presença na saída principal A
+ExitB,UINT,entrada,Python,%MW4,holding,1028,0,Presença na saída desviada B
+AtB,UINT,entrada,Python,%MW5,holding,1029,0,Realimentação: desviador em B
+AtHome,UINT,entrada,Python,%MW6,holding,1030,0,Realimentação: desviador em repouso
+EStopSim,UINT,entrada,Python,%MW7,holding,1031,0,Emergência exclusivamente simulada
+Empty,UINT,entrada,Python,%MW8,holding,1032,0,1=nenhuma peça na esteira; fila não ocupa a esteira
+Heartbeat,UINT,entrada,Python,%MW9,holding,1033,0,Incremento a cada atualização da planta
+StartCmd,UINT,entrada,FUXA/CLP consome,%MW16,holding,1040,0,Mailbox partida: 1 até consumo pelo CLP
+StopCmd,UINT,entrada,FUXA/CLP consome,%MW17,holding,1041,0,Mailbox parada: prioridade sobre partida
+ResetCmd,UINT,entrada,FUXA/CLP consome,%MW18,holding,1042,0,Mailbox rearme: nunca equivale à partida
+InsertA,UINT,entrada,FUXA/Python consome,%MW20,holding,1044,0,Enfileirar A; Python consome
+InsertB,UINT,entrada,FUXA/Python consome,%MW21,holding,1045,0,Enfileirar B; Python consome
+JamClass,UINT,entrada,FUXA/Python consome,%MW22,holding,1046,0,Nível de congestionamento antes da leitura
+JamExit,UINT,entrada,FUXA/Python consome,%MW23,holding,1047,0,Nível de congestionamento antes da saída
+ActuatorFail,UINT,entrada,FUXA/Python consome,%MW24,holding,1048,0,Nível: congela posição do desviador
+EStopRequest,UINT,entrada,FUXA/Python consome,%MW25,holding,1049,0,Nível de emergência SIMULADA solicitado na IHM
+WrongExit,UINT,entrada,FUXA/Python consome,%MW26,holding,1050,0,Nível: troca sensor de saída
+HoldExit,UINT,entrada,FUXA/Python consome,%MW27,holding,1051,0,Nível: retém confirmação na saída
+ClearPlant,UINT,entrada,FUXA/Python consome,%MW28,holding,1052,0,Remover peça e fila somente parado; Python consome
+Line,UINT,saida,CLP,%MW32,holding,1056,0,0=parada 1=operando 2=falha
+PieceStep,UINT,saida,CLP,%MW33,holding,1057,0,0/10/20/30/40/50; ver máquina de estados
+Alarm,UINT,saida,CLP,%MW34,holding,1058,0,Primeira causa latente 0..11
+CountA,UINT,saida,CLP,%MW35,holding,1059,0,Produção A confirmada pelo CLP
+CountB,UINT,saida,CLP,%MW36,holding,1060,0,Produção B confirmada pelo CLP
+Total,UINT,saida,CLP,%MW37,holding,1061,0,"Total oficial = A + B, limitado a 65535"
+Ready,UINT,saida,CLP,%MW38,holding,1062,0,Permissão CLP para liberar uma nova peça
+Destination,UINT,saida,CLP,%MW39,holding,1063,0,Destino capturado: 0=nenhum 1=A 2=B
+HeartbeatEcho,UINT,saida,CLP,%MW40,holding,1064,0,Último heartbeat observado pelo CLP
+ScanCounter,UINT,saida,CLP,%MW41,holding,1065,0,Contador cíclico de varreduras; rollover UINT
+Recovery,UINT,saida,CLP,%MW42,holding,1066,0,1=recuperação exige limpeza e rearme
+MotorStatus,UINT,saida,CLP,%MW43,holding,1067,0,Espelho somente leitura de QX0.0
+DiverterStatus,UINT,saida,CLP,%MW44,holding,1068,0,Espelho somente leitura de QX0.1
+PermitStatus,UINT,saida,CLP,%MW45,holding,1069,0,Resultado dos permissivos LD
+HeartbeatStatus,UINT,saida,CLP,%MW46,holding,1070,0,1=heartbeat da planta saudável
+Motor,BOOL,saida,CLP/OutputsLD,%QX0.0,coil,0,0,Comando final LD para motor virtual
+Diverter,BOOL,saida,CLP/OutputsLD,%QX0.1,coil,1,0,Comando final LD: 1=desviar para B

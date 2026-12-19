@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Demo: build and start virtual conveyor",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "--profile", "demo", "up", "-d", "--build"],
+      "problemMatcher": []
+    }
+  ]
+}

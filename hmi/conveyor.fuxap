@@ -1,0 +1,2014 @@
+{
+  "version": "1.00",
+  "devices": {
+    "0": {
+      "id": "0",
+      "name": "FUXA Server",
+      "type": "FuxaServer",
+      "enabled": true,
+      "property": {},
+      "tags": {
+        "PlcConnection": {
+          "id": "PlcConnection",
+          "name": "PlcConnection",
+          "type": "number",
+          "memaddress": "openplc",
+          "sysType": 1,
+          "init": 0
+        }
+      }
+    },
+    "openplc": {
+      "id": "openplc",
+      "name": "openplc",
+      "enabled": true,
+      "type": "ModbusTCP",
+      "polling": 100,
+      "property": {
+        "address": "openplc",
+        "port": 502,
+        "slaveid": 1,
+        "timeout": 800
+      },
+      "tags": {
+        "Entry": {
+          "id": "Entry",
+          "name": "Entry",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1025",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "ClassPresence": {
+          "id": "ClassPresence",
+          "name": "ClassPresence",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1026",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "TypeB": {
+          "id": "TypeB",
+          "name": "TypeB",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1027",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "ExitA": {
+          "id": "ExitA",
+          "name": "ExitA",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1028",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "ExitB": {
+          "id": "ExitB",
+          "name": "ExitB",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1029",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "AtB": {
+          "id": "AtB",
+          "name": "AtB",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1030",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "AtHome": {
+          "id": "AtHome",
+          "name": "AtHome",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1031",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "EStopSim": {
+          "id": "EStopSim",
+          "name": "EStopSim",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1032",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Empty": {
+          "id": "Empty",
+          "name": "Empty",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1033",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Heartbeat": {
+          "id": "Heartbeat",
+          "name": "Heartbeat",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1034",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "StartCmd": {
+          "id": "StartCmd",
+          "name": "StartCmd",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1041",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "StopCmd": {
+          "id": "StopCmd",
+          "name": "StopCmd",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1042",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "ResetCmd": {
+          "id": "ResetCmd",
+          "name": "ResetCmd",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1043",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "InsertA": {
+          "id": "InsertA",
+          "name": "InsertA",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1045",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "InsertB": {
+          "id": "InsertB",
+          "name": "InsertB",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1046",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "JamClass": {
+          "id": "JamClass",
+          "name": "JamClass",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1047",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "JamExit": {
+          "id": "JamExit",
+          "name": "JamExit",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1048",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "ActuatorFail": {
+          "id": "ActuatorFail",
+          "name": "ActuatorFail",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1049",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "EStopRequest": {
+          "id": "EStopRequest",
+          "name": "EStopRequest",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1050",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "WrongExit": {
+          "id": "WrongExit",
+          "name": "WrongExit",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1051",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "HoldExit": {
+          "id": "HoldExit",
+          "name": "HoldExit",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1052",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "ClearPlant": {
+          "id": "ClearPlant",
+          "name": "ClearPlant",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1053",
+          "divisor": 1,
+          "format": 0,
+          "access": "RW"
+        },
+        "Line": {
+          "id": "Line",
+          "name": "Line",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1057",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "PieceStep": {
+          "id": "PieceStep",
+          "name": "PieceStep",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1058",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Alarm": {
+          "id": "Alarm",
+          "name": "Alarm",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1059",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "CountA": {
+          "id": "CountA",
+          "name": "CountA",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1060",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "CountB": {
+          "id": "CountB",
+          "name": "CountB",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1061",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Total": {
+          "id": "Total",
+          "name": "Total",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1062",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Ready": {
+          "id": "Ready",
+          "name": "Ready",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1063",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Destination": {
+          "id": "Destination",
+          "name": "Destination",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1064",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "HeartbeatEcho": {
+          "id": "HeartbeatEcho",
+          "name": "HeartbeatEcho",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1065",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "ScanCounter": {
+          "id": "ScanCounter",
+          "name": "ScanCounter",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1066",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "Recovery": {
+          "id": "Recovery",
+          "name": "Recovery",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1067",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "MotorStatus": {
+          "id": "MotorStatus",
+          "name": "MotorStatus",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1068",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "DiverterStatus": {
+          "id": "DiverterStatus",
+          "name": "DiverterStatus",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1069",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "PermitStatus": {
+          "id": "PermitStatus",
+          "name": "PermitStatus",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1070",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        },
+        "HeartbeatStatus": {
+          "id": "HeartbeatStatus",
+          "name": "HeartbeatStatus",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1071",
+          "divisor": 1,
+          "format": 0,
+          "access": "R"
+        }
+      }
+    }
+  },
+  "server": {
+    "id": "0",
+    "name": "FUXA Server",
+    "type": "FuxaServer",
+    "enabled": true,
+    "property": {},
+    "tags": {
+      "PlcConnection": {
+        "id": "PlcConnection",
+        "name": "PlcConnection",
+        "type": "number",
+        "memaddress": "openplc",
+        "sysType": 1,
+        "init": 0
+      }
+    }
+  },
+  "hmi": {
+    "views": [
+      {
+        "id": "conveyor",
+        "name": "Esteira",
+        "type": "svg",
+        "profile": {
+          "width": 1280,
+          "height": 900,
+          "bkcolor": "#0c1526"
+        },
+        "items": {
+          "TEXT_Line_0": {
+            "id": "TEXT_Line_0",
+            "type": "svg-ext-value",
+            "name": "PARADA",
+            "label": "PARADA",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Line",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Line",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Line_1": {
+            "id": "TEXT_Line_1",
+            "type": "svg-ext-value",
+            "name": "OPERANDO",
+            "label": "OPERANDO",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Line",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Line",
+                  "range": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Line_2": {
+            "id": "TEXT_Line_2",
+            "type": "svg-ext-value",
+            "name": "FALHA",
+            "label": "FALHA",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Line",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Line",
+                  "range": {
+                    "min": 2,
+                    "max": 2
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PieceStep_0": {
+            "id": "TEXT_PieceStep_0",
+            "type": "svg-ext-value",
+            "name": "Livre",
+            "label": "Livre",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PieceStep_10": {
+            "id": "TEXT_PieceStep_10",
+            "type": "svg-ext-value",
+            "name": "Classificando",
+            "label": "Classificando",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 10,
+                    "max": 10
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PieceStep_20": {
+            "id": "TEXT_PieceStep_20",
+            "type": "svg-ext-value",
+            "name": "Posicionando",
+            "label": "Posicionando",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 20,
+                    "max": 20
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PieceStep_30": {
+            "id": "TEXT_PieceStep_30",
+            "type": "svg-ext-value",
+            "name": "Até a saída",
+            "label": "Até a saída",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 30,
+                    "max": 30
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PieceStep_40": {
+            "id": "TEXT_PieceStep_40",
+            "type": "svg-ext-value",
+            "name": "Liberando",
+            "label": "Liberando",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 40,
+                    "max": 40
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PieceStep_50": {
+            "id": "TEXT_PieceStep_50",
+            "type": "svg-ext-value",
+            "name": "Retorno",
+            "label": "Retorno",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PieceStep",
+                  "range": {
+                    "min": 50,
+                    "max": 50
+                  }
+                }
+              ]
+            }
+          },
+          "LAMP_HeartbeatStatus": {
+            "id": "LAMP_HeartbeatStatus",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "HeartbeatStatus",
+            "label": "HeartbeatStatus",
+            "property": {
+              "events": [],
+              "variableId": "HeartbeatStatus",
+              "variable": "HeartbeatStatus",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "TEXT_HeartbeatStatus_0": {
+            "id": "TEXT_HeartbeatStatus_0",
+            "type": "svg-ext-value",
+            "name": "DADOS DA PLANTA DESATUALIZADOS",
+            "label": "DADOS DA PLANTA DESATUALIZADOS",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "HeartbeatStatus",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "HeartbeatStatus",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_HeartbeatStatus_1": {
+            "id": "TEXT_HeartbeatStatus_1",
+            "type": "svg-ext-value",
+            "name": "Planta comunicando",
+            "label": "Planta comunicando",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "HeartbeatStatus",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "HeartbeatStatus",
+                  "range": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          },
+          "LAMP_PlcConnection": {
+            "id": "LAMP_PlcConnection",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "PlcConnection",
+            "label": "PlcConnection",
+            "property": {
+              "events": [],
+              "variableId": "PlcConnection",
+              "variable": "PlcConnection",
+              "variableSrc": "0",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 4,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 5,
+                  "max": 5,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "VAL_ScanCounter": {
+            "id": "VAL_ScanCounter",
+            "type": "svg-ext-value",
+            "name": "ScanCounter",
+            "label": "ScanCounter",
+            "property": {
+              "events": [],
+              "variableId": "ScanCounter",
+              "variable": "ScanCounter",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "TEXT_PlcConnection_0": {
+            "id": "TEXT_PlcConnection_0",
+            "type": "svg-ext-value",
+            "name": "CLP DESCONECTADO",
+            "label": "CLP DESCONECTADO",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PlcConnection",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PlcConnection",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PlcConnection_3": {
+            "id": "TEXT_PlcConnection_3",
+            "type": "svg-ext-value",
+            "name": "DADOS CLP DESATUALIZADOS",
+            "label": "DADOS CLP DESATUALIZADOS",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PlcConnection",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PlcConnection",
+                  "range": {
+                    "min": 3,
+                    "max": 3
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_PlcConnection_5": {
+            "id": "TEXT_PlcConnection_5",
+            "type": "svg-ext-value",
+            "name": "CLP online",
+            "label": "CLP online",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "PlcConnection",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "PlcConnection",
+                  "range": {
+                    "min": 5,
+                    "max": 5
+                  }
+                }
+              ]
+            }
+          },
+          "LAMP_Entry": {
+            "id": "LAMP_Entry",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "Entry",
+            "label": "Entry",
+            "property": {
+              "events": [],
+              "variableId": "Entry",
+              "variable": "Entry",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "LAMP_ClassPresence": {
+            "id": "LAMP_ClassPresence",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "ClassPresence",
+            "label": "ClassPresence",
+            "property": {
+              "events": [],
+              "variableId": "ClassPresence",
+              "variable": "ClassPresence",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "LAMP_ExitA": {
+            "id": "LAMP_ExitA",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "ExitA",
+            "label": "ExitA",
+            "property": {
+              "events": [],
+              "variableId": "ExitA",
+              "variable": "ExitA",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "LAMP_ExitB": {
+            "id": "LAMP_ExitB",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "ExitB",
+            "label": "ExitB",
+            "property": {
+              "events": [],
+              "variableId": "ExitB",
+              "variable": "ExitB",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "LAMP_MotorStatus": {
+            "id": "LAMP_MotorStatus",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "MotorStatus",
+            "label": "MotorStatus",
+            "property": {
+              "events": [],
+              "variableId": "MotorStatus",
+              "variable": "MotorStatus",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "TEXT_MotorStatus_0": {
+            "id": "TEXT_MotorStatus_0",
+            "type": "svg-ext-value",
+            "name": "DESLIGADO",
+            "label": "DESLIGADO",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "MotorStatus",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "MotorStatus",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_MotorStatus_1": {
+            "id": "TEXT_MotorStatus_1",
+            "type": "svg-ext-value",
+            "name": "LIGADO",
+            "label": "LIGADO",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "MotorStatus",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "MotorStatus",
+                  "range": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          },
+          "LAMP_DiverterStatus": {
+            "id": "LAMP_DiverterStatus",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "DiverterStatus",
+            "label": "DiverterStatus",
+            "property": {
+              "events": [],
+              "variableId": "DiverterStatus",
+              "variable": "DiverterStatus",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "LAMP_AtHome": {
+            "id": "LAMP_AtHome",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "AtHome",
+            "label": "AtHome",
+            "property": {
+              "events": [],
+              "variableId": "AtHome",
+              "variable": "AtHome",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "LAMP_AtB": {
+            "id": "LAMP_AtB",
+            "type": "svg-ext-gauge_semaphore",
+            "name": "AtB",
+            "label": "AtB",
+            "property": {
+              "events": [],
+              "variableId": "AtB",
+              "variable": "AtB",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": "",
+              "ranges": [
+                {
+                  "type": "range",
+                  "min": 0,
+                  "max": 0,
+                  "color": "#415069"
+                },
+                {
+                  "type": "range",
+                  "min": 1,
+                  "max": 1,
+                  "color": "#31d6a4"
+                }
+              ]
+            }
+          },
+          "TEXT_Destination_0": {
+            "id": "TEXT_Destination_0",
+            "type": "svg-ext-value",
+            "name": "—",
+            "label": "—",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Destination",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Destination",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Destination_1": {
+            "id": "TEXT_Destination_1",
+            "type": "svg-ext-value",
+            "name": "A / principal",
+            "label": "A / principal",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Destination",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Destination",
+                  "range": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Destination_2": {
+            "id": "TEXT_Destination_2",
+            "type": "svg-ext-value",
+            "name": "B / desvio",
+            "label": "B / desvio",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Destination",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Destination",
+                  "range": {
+                    "min": 2,
+                    "max": 2
+                  }
+                }
+              ]
+            }
+          },
+          "VAL_CountA": {
+            "id": "VAL_CountA",
+            "type": "svg-ext-value",
+            "name": "CountA",
+            "label": "CountA",
+            "property": {
+              "events": [],
+              "variableId": "CountA",
+              "variable": "CountA",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "VAL_CountB": {
+            "id": "VAL_CountB",
+            "type": "svg-ext-value",
+            "name": "CountB",
+            "label": "CountB",
+            "property": {
+              "events": [],
+              "variableId": "CountB",
+              "variable": "CountB",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "VAL_Total": {
+            "id": "VAL_Total",
+            "type": "svg-ext-value",
+            "name": "Total",
+            "label": "Total",
+            "property": {
+              "events": [],
+              "variableId": "Total",
+              "variable": "Total",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "TEXT_Alarm_0": {
+            "id": "TEXT_Alarm_0",
+            "type": "svg-ext-value",
+            "name": "Nenhum alarme",
+            "label": "Nenhum alarme",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_1": {
+            "id": "TEXT_Alarm_1",
+            "type": "svg-ext-value",
+            "name": "Emergência SIMULADA acionada",
+            "label": "Emergência SIMULADA acionada",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_2": {
+            "id": "TEXT_Alarm_2",
+            "type": "svg-ext-value",
+            "name": "Heartbeat da planta perdido",
+            "label": "Heartbeat da planta perdido",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 2,
+                    "max": 2
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_3": {
+            "id": "TEXT_Alarm_3",
+            "type": "svg-ext-value",
+            "name": "Entrada fora da sequência",
+            "label": "Entrada fora da sequência",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 3,
+                    "max": 3
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_4": {
+            "id": "TEXT_Alarm_4",
+            "type": "svg-ext-value",
+            "name": "Peça não chegou à classificação",
+            "label": "Peça não chegou à classificação",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 4,
+                    "max": 4
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_5": {
+            "id": "TEXT_Alarm_5",
+            "type": "svg-ext-value",
+            "name": "Peça não chegou à saída",
+            "label": "Peça não chegou à saída",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 5,
+                    "max": 5
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_6": {
+            "id": "TEXT_Alarm_6",
+            "type": "svg-ext-value",
+            "name": "Falha de posição do desviador",
+            "label": "Falha de posição do desviador",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 6,
+                    "max": 6
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_7": {
+            "id": "TEXT_Alarm_7",
+            "type": "svg-ext-value",
+            "name": "Saída incorreta / inesperada",
+            "label": "Saída incorreta / inesperada",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 7,
+                    "max": 7
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_8": {
+            "id": "TEXT_Alarm_8",
+            "type": "svg-ext-value",
+            "name": "Desviador não retornou",
+            "label": "Desviador não retornou",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 8,
+                    "max": 8
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_9": {
+            "id": "TEXT_Alarm_9",
+            "type": "svg-ext-value",
+            "name": "Sensor de saída não liberou",
+            "label": "Sensor de saída não liberou",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 9,
+                    "max": 9
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_10": {
+            "id": "TEXT_Alarm_10",
+            "type": "svg-ext-value",
+            "name": "Sensores de posição contraditórios",
+            "label": "Sensores de posição contraditórios",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 10,
+                    "max": 10
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Alarm_11": {
+            "id": "TEXT_Alarm_11",
+            "type": "svg-ext-value",
+            "name": "Limite de contagem atingido",
+            "label": "Limite de contagem atingido",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Alarm",
+                  "range": {
+                    "min": 11,
+                    "max": 11
+                  }
+                }
+              ]
+            }
+          },
+          "HXB_StartCmd_1": {
+            "id": "HXB_StartCmd_1",
+            "type": "svg-ext-html_button",
+            "name": "PARTIDA",
+            "label": "PARTIDA",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "StartCmd",
+              "variable": "StartCmd",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_StopCmd_1": {
+            "id": "HXB_StopCmd_1",
+            "type": "svg-ext-html_button",
+            "name": "PARADA",
+            "label": "PARADA",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "StopCmd",
+              "variable": "StopCmd",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_ResetCmd_1": {
+            "id": "HXB_ResetCmd_1",
+            "type": "svg-ext-html_button",
+            "name": "REARME",
+            "label": "REARME",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "ResetCmd",
+              "variable": "ResetCmd",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "TEXT_Recovery_0": {
+            "id": "TEXT_Recovery_0",
+            "type": "svg-ext-value",
+            "name": "Rearme concluído",
+            "label": "Rearme concluído",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Recovery",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Recovery",
+                  "range": {
+                    "min": 0,
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          },
+          "TEXT_Recovery_1": {
+            "id": "TEXT_Recovery_1",
+            "type": "svg-ext-value",
+            "name": "Remova a peça retida e rearme",
+            "label": "Remova a peça retida e rearme",
+            "property": {
+              "events": [],
+              "actions": [
+                {
+                  "type": "hide",
+                  "variableId": "Recovery",
+                  "range": {
+                    "min": 0,
+                    "max": 65535
+                  }
+                },
+                {
+                  "type": "show",
+                  "variableId": "Recovery",
+                  "range": {
+                    "min": 1,
+                    "max": 1
+                  }
+                }
+              ]
+            }
+          },
+          "HXB_InsertA_1": {
+            "id": "HXB_InsertA_1",
+            "type": "svg-ext-html_button",
+            "name": "Inserir A",
+            "label": "Inserir A",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "InsertA",
+              "variable": "InsertA",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_InsertB_1": {
+            "id": "HXB_InsertB_1",
+            "type": "svg-ext-html_button",
+            "name": "Inserir B",
+            "label": "Inserir B",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "InsertB",
+              "variable": "InsertB",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_JamClass_1": {
+            "id": "HXB_JamClass_1",
+            "type": "svg-ext-html_button",
+            "name": "Congest. leitura",
+            "label": "Congest. leitura",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "JamClass",
+              "variable": "JamClass",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_JamExit_1": {
+            "id": "HXB_JamExit_1",
+            "type": "svg-ext-html_button",
+            "name": "Congest. saída",
+            "label": "Congest. saída",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "JamExit",
+              "variable": "JamExit",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_ActuatorFail_1": {
+            "id": "HXB_ActuatorFail_1",
+            "type": "svg-ext-html_button",
+            "name": "Falhar desviador",
+            "label": "Falhar desviador",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "ActuatorFail",
+              "variable": "ActuatorFail",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_EStopRequest_1": {
+            "id": "HXB_EStopRequest_1",
+            "type": "svg-ext-html_button",
+            "name": "EMERGÊNCIA SIMULADA",
+            "label": "EMERGÊNCIA SIMULADA",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "EStopRequest",
+              "variable": "EStopRequest",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_JamClass_0": {
+            "id": "HXB_JamClass_0",
+            "type": "svg-ext-html_button",
+            "name": "Liberar leitura",
+            "label": "Liberar leitura",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0"
+                }
+              ],
+              "variableId": "JamClass",
+              "variable": "JamClass",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_JamExit_0": {
+            "id": "HXB_JamExit_0",
+            "type": "svg-ext-html_button",
+            "name": "Liberar saída",
+            "label": "Liberar saída",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0"
+                }
+              ],
+              "variableId": "JamExit",
+              "variable": "JamExit",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_ActuatorFail_0": {
+            "id": "HXB_ActuatorFail_0",
+            "type": "svg-ext-html_button",
+            "name": "Reparar desviador",
+            "label": "Reparar desviador",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0"
+                }
+              ],
+              "variableId": "ActuatorFail",
+              "variable": "ActuatorFail",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_EStopRequest_0": {
+            "id": "HXB_EStopRequest_0",
+            "type": "svg-ext-html_button",
+            "name": "Liberar emergência",
+            "label": "Liberar emergência",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0"
+                }
+              ],
+              "variableId": "EStopRequest",
+              "variable": "EStopRequest",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          },
+          "HXB_ClearPlant_1": {
+            "id": "HXB_ClearPlant_1",
+            "type": "svg-ext-html_button",
+            "name": "Remover peça / limpar fila",
+            "label": "Remover peça / limpar fila",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1"
+                }
+              ],
+              "variableId": "ClearPlant",
+              "variable": "ClearPlant",
+              "variableSrc": "openplc",
+              "alarmId": "",
+              "alarmSrc": "",
+              "alarm": "",
+              "alarmColor": ""
+            }
+          }
+        },
+        "variables": {},
+        "svgcontent": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1280\" height=\"900\"><g><rect x=\"0\" y=\"0\" width=\"1280\" height=\"900\" rx=\"0\" fill=\"#0c1526\"/><text x=\"36\" y=\"42\" fill=\"#f3f7fc\" font-family=\"sans-serif\" font-size=\"28\" font-weight=\"700\">CONVEYOR / LAB 01</text><text x=\"36\" y=\"70\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"400\">Classificação de produtos · OpenPLC + Python + FUXA</text><text x=\"925\" y=\"40\" fill=\"#31d6a4\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"700\">BANCADA 100% VIRTUAL</text><text x=\"925\" y=\"65\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"400\">Uma peça em processamento por vez</text><rect x=\"28\" y=\"94\" width=\"1224\" height=\"92\" rx=\"12\" fill=\"#17243a\"/><text x=\"48\" y=\"120\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"400\">ESTADO DA LINHA</text><g id=\"TEXT_Line_0\" type=\"svg-ext-value\"><text x=\"48\" y=\"157\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"25\">PARADA</text></g><g id=\"TEXT_Line_1\" type=\"svg-ext-value\"><text x=\"48\" y=\"157\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"25\">OPERANDO</text></g><g id=\"TEXT_Line_2\" type=\"svg-ext-value\"><text x=\"48\" y=\"157\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"25\">FALHA</text></g><text x=\"292\" y=\"120\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"400\">ETAPA</text><g id=\"TEXT_PieceStep_0\" type=\"svg-ext-value\"><text x=\"292\" y=\"155\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"20\">Livre</text></g><g id=\"TEXT_PieceStep_10\" type=\"svg-ext-value\"><text x=\"292\" y=\"155\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"20\">Classificando</text></g><g id=\"TEXT_PieceStep_20\" type=\"svg-ext-value\"><text x=\"292\" y=\"155\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"20\">Posicionando</text></g><g id=\"TEXT_PieceStep_30\" type=\"svg-ext-value\"><text x=\"292\" y=\"155\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"20\">Até a saída</text></g><g id=\"TEXT_PieceStep_40\" type=\"svg-ext-value\"><text x=\"292\" y=\"155\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"20\">Liberando</text></g><g id=\"TEXT_PieceStep_50\" type=\"svg-ext-value\"><text x=\"292\" y=\"155\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"20\">Retorno</text></g><g id=\"LAMP_HeartbeatStatus\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"600\" cy=\"123\" r=\"8\" fill=\"#415069\"/></g><text x=\"620\" y=\"129\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"400\">Heartbeat da planta</text><g id=\"TEXT_HeartbeatStatus_0\" type=\"svg-ext-value\"><text x=\"593\" y=\"158\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"14\">DADOS DA PLANTA DESATUALIZADOS</text></g><g id=\"TEXT_HeartbeatStatus_1\" type=\"svg-ext-value\"><text x=\"593\" y=\"158\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"14\">Planta comunicando</text></g><g id=\"LAMP_PlcConnection\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"1008\" cy=\"123\" r=\"8\" fill=\"#415069\"/></g><text x=\"1028\" y=\"129\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"400\">FUXA ↔ CLP</text><g id=\"VAL_ScanCounter\" type=\"svg-ext-value\"><text x=\"1015\" y=\"160\" fill=\"#f3f7fc\" font-size=\"19\" font-family=\"sans-serif\">—</text></g><text x=\"1110\" y=\"159\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"400\">scan</text><g id=\"TEXT_PlcConnection_0\" type=\"svg-ext-value\"><text x=\"1008\" y=\"179\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"11\">CLP DESCONECTADO</text></g><g id=\"TEXT_PlcConnection_3\" type=\"svg-ext-value\"><text x=\"1008\" y=\"179\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"11\">DADOS CLP DESATUALIZADOS</text></g><g id=\"TEXT_PlcConnection_5\" type=\"svg-ext-value\"><text x=\"1008\" y=\"179\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"11\">CLP online</text></g><rect x=\"28\" y=\"202\" width=\"860\" height=\"274\" rx=\"12\" fill=\"#17243a\"/><text x=\"48\" y=\"232\" fill=\"#8fa6c3\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\">PROCESSO · SENSORES E ATUADORES</text><path d=\"M80 327 H702 L815 327 M640 327 L757 417\" fill=\"none\" stroke=\"#334862\" stroke-width=\"46\" stroke-linejoin=\"round\"/><path d=\"M80 327 H702 L815 327 M640 327 L757 417\" fill=\"none\" stroke=\"#7892ad\" stroke-width=\"2\" stroke-dasharray=\"9 9\"/><g id=\"LAMP_Entry\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"137\" cy=\"283\" r=\"8\" fill=\"#415069\"/></g><text x=\"102\" y=\"267\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"400\">Entrada</text><g id=\"LAMP_ClassPresence\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"380\" cy=\"283\" r=\"8\" fill=\"#415069\"/></g><text x=\"345\" y=\"267\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"400\">Classificação</text><g id=\"LAMP_ExitA\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"799\" cy=\"283\" r=\"8\" fill=\"#415069\"/></g><text x=\"764\" y=\"267\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"400\">Saída A</text><g id=\"LAMP_ExitB\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"778\" cy=\"414\" r=\"8\" fill=\"#415069\"/></g><text x=\"798\" y=\"421\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"400\">Saída B</text><g id=\"LAMP_MotorStatus\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"120\" cy=\"403\" r=\"8\" fill=\"#415069\"/></g><text x=\"139\" y=\"409\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"400\">Motor</text><g id=\"TEXT_MotorStatus_0\" type=\"svg-ext-value\"><text x=\"139\" y=\"434\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"13\">DESLIGADO</text></g><g id=\"TEXT_MotorStatus_1\" type=\"svg-ext-value\"><text x=\"139\" y=\"434\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"13\">LIGADO</text></g><g id=\"LAMP_DiverterStatus\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"495\" cy=\"395\" r=\"8\" fill=\"#415069\"/></g><text x=\"515\" y=\"400\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"400\">Comando desviador</text><g id=\"LAMP_AtHome\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"484\" cy=\"438\" r=\"8\" fill=\"#415069\"/></g><text x=\"502\" y=\"444\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"400\">Repouso</text><g id=\"LAMP_AtB\" type=\"svg-ext-gauge_semaphore\"><circle cx=\"605\" cy=\"438\" r=\"8\" fill=\"#415069\"/></g><text x=\"622\" y=\"444\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"400\">Posição B</text><text x=\"420\" y=\"285\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"400\">Destino:</text><g id=\"TEXT_Destination_0\" type=\"svg-ext-value\"><text x=\"490\" y=\"285\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"14\">—</text></g><g id=\"TEXT_Destination_1\" type=\"svg-ext-value\"><text x=\"490\" y=\"285\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"14\">A / principal</text></g><g id=\"TEXT_Destination_2\" type=\"svg-ext-value\"><text x=\"490\" y=\"285\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"14\">B / desvio</text></g><rect x=\"904\" y=\"202\" width=\"348\" height=\"274\" rx=\"12\" fill=\"#17243a\"/><text x=\"928\" y=\"233\" fill=\"#8fa6c3\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\">PRODUÇÃO CONFIRMADA PELO CLP</text><text x=\"931\" y=\"288\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"400\">TIPO A</text><g id=\"VAL_CountA\" type=\"svg-ext-value\"><text x=\"1130\" y=\"293\" fill=\"#f3f7fc\" font-size=\"36\" font-family=\"sans-serif\">—</text></g><text x=\"931\" y=\"360\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"400\">TIPO B</text><g id=\"VAL_CountB\" type=\"svg-ext-value\"><text x=\"1130\" y=\"365\" fill=\"#f3f7fc\" font-size=\"36\" font-family=\"sans-serif\">—</text></g><text x=\"931\" y=\"438\" fill=\"#c3d2e4\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"400\">TOTAL</text><g id=\"VAL_Total\" type=\"svg-ext-value\"><text x=\"1130\" y=\"443\" fill=\"#f3f7fc\" font-size=\"36\" font-family=\"sans-serif\">—</text></g><rect x=\"28\" y=\"492\" width=\"1224\" height=\"80\" rx=\"12\" fill=\"#252436\"/><text x=\"48\" y=\"519\" fill=\"#b4a6ba\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\">ALARME ATIVO / PRIMEIRA CAUSA</text><g id=\"TEXT_Alarm_0\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"21\">Nenhum alarme</text></g><g id=\"TEXT_Alarm_1\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Emergência SIMULADA acionada</text></g><g id=\"TEXT_Alarm_2\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Heartbeat da planta perdido</text></g><g id=\"TEXT_Alarm_3\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Entrada fora da sequência</text></g><g id=\"TEXT_Alarm_4\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Peça não chegou à classificação</text></g><g id=\"TEXT_Alarm_5\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Peça não chegou à saída</text></g><g id=\"TEXT_Alarm_6\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Falha de posição do desviador</text></g><g id=\"TEXT_Alarm_7\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Saída incorreta / inesperada</text></g><g id=\"TEXT_Alarm_8\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Desviador não retornou</text></g><g id=\"TEXT_Alarm_9\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Sensor de saída não liberou</text></g><g id=\"TEXT_Alarm_10\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Sensores de posição contraditórios</text></g><g id=\"TEXT_Alarm_11\" type=\"svg-ext-value\"><text x=\"48\" y=\"549\" fill=\"#ff917d\" font-family=\"sans-serif\" font-size=\"21\">Limite de contagem atingido</text></g><rect x=\"28\" y=\"588\" width=\"1224\" height=\"83\" rx=\"12\" fill=\"#17243a\"/><text x=\"48\" y=\"614\" fill=\"#8fa6c3\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\">OPERAÇÃO</text><g id=\"HXB_StartCmd_1\" type=\"svg-ext-html_button\"><rect x=\"205\" y=\"609\" width=\"170\" height=\"40\" rx=\"6\" fill=\"#14694f\"/><foreignObject x=\"205\" y=\"609\" width=\"170\" height=\"40\" id=\"H-HXB_StartCmd_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_StartCmd_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#14694f;color:#ffffff;font-size:14px;cursor:pointer\">PARTIDA</BUTTON></foreignObject></g><g id=\"HXB_StopCmd_1\" type=\"svg-ext-html_button\"><rect x=\"390\" y=\"609\" width=\"170\" height=\"40\" rx=\"6\" fill=\"#85452e\"/><foreignObject x=\"390\" y=\"609\" width=\"170\" height=\"40\" id=\"H-HXB_StopCmd_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_StopCmd_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#85452e;color:#ffffff;font-size:14px;cursor:pointer\">PARADA</BUTTON></foreignObject></g><g id=\"HXB_ResetCmd_1\" type=\"svg-ext-html_button\"><rect x=\"575\" y=\"609\" width=\"170\" height=\"40\" rx=\"6\" fill=\"#285b8e\"/><foreignObject x=\"575\" y=\"609\" width=\"170\" height=\"40\" id=\"H-HXB_ResetCmd_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_ResetCmd_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#285b8e;color:#ffffff;font-size:14px;cursor:pointer\">REARME</BUTTON></foreignObject></g><g id=\"TEXT_Recovery_0\" type=\"svg-ext-value\"><text x=\"785\" y=\"636\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"17\">Rearme concluído</text></g><g id=\"TEXT_Recovery_1\" type=\"svg-ext-value\"><text x=\"785\" y=\"636\" fill=\"#e8f1fb\" font-family=\"sans-serif\" font-size=\"17\">Remova a peça retida e rearme</text></g><rect x=\"28\" y=\"688\" width=\"1224\" height=\"168\" rx=\"12\" fill=\"#1e2637\"/><text x=\"48\" y=\"715\" fill=\"#ffcc7b\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\">SIMULAÇÃO · INJEÇÕES DE FALHA</text><g id=\"HXB_InsertA_1\" type=\"svg-ext-html_button\"><rect x=\"48\" y=\"733\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#214a65\"/><foreignObject x=\"48\" y=\"733\" width=\"140\" height=\"40\" id=\"H-HXB_InsertA_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_InsertA_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#214a65;color:#ffffff;font-size:14px;cursor:pointer\">Inserir A</BUTTON></foreignObject></g><g id=\"HXB_InsertB_1\" type=\"svg-ext-html_button\"><rect x=\"200\" y=\"733\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#214a65\"/><foreignObject x=\"200\" y=\"733\" width=\"140\" height=\"40\" id=\"H-HXB_InsertB_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_InsertB_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#214a65;color:#ffffff;font-size:14px;cursor:pointer\">Inserir B</BUTTON></foreignObject></g><g id=\"HXB_JamClass_1\" type=\"svg-ext-html_button\"><rect x=\"352\" y=\"733\" width=\"165\" height=\"40\" rx=\"6\" fill=\"#214a65\"/><foreignObject x=\"352\" y=\"733\" width=\"165\" height=\"40\" id=\"H-HXB_JamClass_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_JamClass_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#214a65;color:#ffffff;font-size:14px;cursor:pointer\">Congest. leitura</BUTTON></foreignObject></g><g id=\"HXB_JamExit_1\" type=\"svg-ext-html_button\"><rect x=\"529\" y=\"733\" width=\"165\" height=\"40\" rx=\"6\" fill=\"#214a65\"/><foreignObject x=\"529\" y=\"733\" width=\"165\" height=\"40\" id=\"H-HXB_JamExit_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_JamExit_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#214a65;color:#ffffff;font-size:14px;cursor:pointer\">Congest. saída</BUTTON></foreignObject></g><g id=\"HXB_ActuatorFail_1\" type=\"svg-ext-html_button\"><rect x=\"706\" y=\"733\" width=\"165\" height=\"40\" rx=\"6\" fill=\"#214a65\"/><foreignObject x=\"706\" y=\"733\" width=\"165\" height=\"40\" id=\"H-HXB_ActuatorFail_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_ActuatorFail_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#214a65;color:#ffffff;font-size:14px;cursor:pointer\">Falhar desviador</BUTTON></foreignObject></g><g id=\"HXB_EStopRequest_1\" type=\"svg-ext-html_button\"><rect x=\"883\" y=\"733\" width=\"340\" height=\"40\" rx=\"6\" fill=\"#a53e40\"/><foreignObject x=\"883\" y=\"733\" width=\"340\" height=\"40\" id=\"H-HXB_EStopRequest_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_EStopRequest_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#a53e40;color:#ffffff;font-size:14px;cursor:pointer\">EMERGÊNCIA SIMULADA</BUTTON></foreignObject></g><g id=\"HXB_JamClass_0\" type=\"svg-ext-html_button\"><rect x=\"48\" y=\"791\" width=\"170\" height=\"40\" rx=\"6\" fill=\"#35445b\"/><foreignObject x=\"48\" y=\"791\" width=\"170\" height=\"40\" id=\"H-HXB_JamClass_0\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_JamClass_0\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#35445b;color:#ffffff;font-size:14px;cursor:pointer\">Liberar leitura</BUTTON></foreignObject></g><g id=\"HXB_JamExit_0\" type=\"svg-ext-html_button\"><rect x=\"230\" y=\"791\" width=\"170\" height=\"40\" rx=\"6\" fill=\"#35445b\"/><foreignObject x=\"230\" y=\"791\" width=\"170\" height=\"40\" id=\"H-HXB_JamExit_0\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_JamExit_0\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#35445b;color:#ffffff;font-size:14px;cursor:pointer\">Liberar saída</BUTTON></foreignObject></g><g id=\"HXB_ActuatorFail_0\" type=\"svg-ext-html_button\"><rect x=\"412\" y=\"791\" width=\"180\" height=\"40\" rx=\"6\" fill=\"#35445b\"/><foreignObject x=\"412\" y=\"791\" width=\"180\" height=\"40\" id=\"H-HXB_ActuatorFail_0\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_ActuatorFail_0\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#35445b;color:#ffffff;font-size:14px;cursor:pointer\">Reparar desviador</BUTTON></foreignObject></g><g id=\"HXB_EStopRequest_0\" type=\"svg-ext-html_button\"><rect x=\"604\" y=\"791\" width=\"210\" height=\"40\" rx=\"6\" fill=\"#35445b\"/><foreignObject x=\"604\" y=\"791\" width=\"210\" height=\"40\" id=\"H-HXB_EStopRequest_0\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_EStopRequest_0\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#35445b;color:#ffffff;font-size:14px;cursor:pointer\">Liberar emergência</BUTTON></foreignObject></g><g id=\"HXB_ClearPlant_1\" type=\"svg-ext-html_button\"><rect x=\"832\" y=\"791\" width=\"390\" height=\"40\" rx=\"6\" fill=\"#35445b\"/><foreignObject x=\"832\" y=\"791\" width=\"390\" height=\"40\" id=\"H-HXB_ClearPlant_1\"><BUTTON xmlns=\"http://www.w3.org/1999/xhtml\" id=\"B-HXB_ClearPlant_1\" class=\"md-btn md-btn-raised\" style=\"width:100%;height:100%;border:0;border-radius:6px;background:#35445b;color:#ffffff;font-size:14px;cursor:pointer\">Remover peça / limpar fila</BUTTON></foreignObject></g><text x=\"36\" y=\"883\" fill=\"#8fa6c3\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"400\">Emergência exclusivamente simulada · sem hardware · sem função de segurança certificada</text></g></svg>"
+      }
+    ],
+    "layout": {
+      "start": "conveyor",
+      "zoom": "autoresize",
+      "navigation": {
+        "mode": "void",
+        "items": []
+      },
+      "header": {}
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "openplc_runtime": {
+    "repository": "https://github.com/thiagoralves/OpenPLC_v3",
+    "revision": "b5d41356dab4aeadca0dd7ca64ba542f870b595d",
+    "status": "v3 EOL; educational virtual bench only",
+    "build_base": "debian:trixie-20251020"
+  },
+  "openplc_editor": {
+    "repository": "https://github.com/thiagoralves/OpenPLC_Editor",
+    "revision": "2b4add40ec9bdb84d0768503ce26a6b7517268ba",
+    "editor_submodule": "d18889e683840eb6e721c0d5538be9119aff64fd",
+    "matiec_submodule": "75d6e82cce5bc8b98ce03a417b106884cbb7ebb5"
+  },
+  "fuxa": {
+    "version": "1.2.9-2654",
+    "image": "frangoteam/fuxa:1.2.9",
+    "digest": "sha256:d3336d987826276eebb81f11e000c1ce6401ba0995bf137604b03c30ed4c895b"
+  },
+  "local_python": "3.9.6",
+  "simulator_image_python": "3.12.11",
+  "pymodbus": "3.8.6",
+  "pytest": "8.3.5",
+  "ruff": "0.11.13",
+  "lxml": "5.4.0",
+  "playwright": "1.66.1",
+  "local_node": "24.20.0",
+  "local_docker": "29.10.1",
+  "local_host": "macOS arm64, Docker Desktop Linux containers"
+}

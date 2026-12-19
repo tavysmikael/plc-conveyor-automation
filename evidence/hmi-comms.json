@@ -1,0 +1,7 @@
+{
+  "scenarios": [
+    "Simulator lost: stale indication, alarm 2, motor off; reconnect keeps latched fault",
+    "PLC lost: FUXA disconnected indication; reboot has outputs off and requires reset/start"
+  ],
+  "passed": true
+}

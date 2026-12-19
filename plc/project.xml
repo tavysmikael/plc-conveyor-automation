@@ -1,0 +1,782 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Portfolio" productName="Virtual conveyor" productVersion="1.0" creationDateTime="2026-12-19T12:00:00" />
+  <contentHeader name="Conveyor" modificationDateTime="2026-12-19T12:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="10" y="10" />
+      </fbd>
+      <ld>
+        <scaling x="10" y="10" />
+      </ld>
+      <sfc>
+        <scaling x="10" y="10" />
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="PermissivesLD" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="EmergencyHealthy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="HeartbeatHealthy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Permit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="1" height="40" width="3">
+              <position x="0" y="50" />
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20" />
+              </connectionPointOut>
+            </leftPowerRail>
+            <contact localId="2" height="30" width="50" negated="false">
+              <position x="80" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="1" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>EmergencyHealthy</variable>
+            </contact>
+            <contact localId="3" height="30" width="50" negated="false">
+              <position x="210" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="2" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>HeartbeatHealthy</variable>
+            </contact>
+            <coil localId="18" height="30" width="50" negated="false">
+              <position x="700" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="3" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Permit</variable>
+            </coil>
+          </LD>
+        </body>
+      </pou>
+      <pou name="OutputsLD" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="Permit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Running">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="NoFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="MotorRequest">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DiverterRequest">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DiverterWindow">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Motor">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Diverter">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="1" height="40" width="3">
+              <position x="0" y="50" />
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20" />
+              </connectionPointOut>
+            </leftPowerRail>
+            <contact localId="2" height="30" width="50" negated="false">
+              <position x="80" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="1" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Permit</variable>
+            </contact>
+            <contact localId="3" height="30" width="50" negated="false">
+              <position x="210" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="2" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Running</variable>
+            </contact>
+            <contact localId="4" height="30" width="50" negated="false">
+              <position x="340" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="3" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>NoFault</variable>
+            </contact>
+            <contact localId="5" height="30" width="50" negated="false">
+              <position x="470" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="4" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>MotorRequest</variable>
+            </contact>
+            <coil localId="18" height="30" width="50" negated="false">
+              <position x="700" y="50" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="5" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Motor</variable>
+            </coil>
+            <leftPowerRail localId="21" height="40" width="3">
+              <position x="0" y="150" />
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20" />
+              </connectionPointOut>
+            </leftPowerRail>
+            <contact localId="22" height="30" width="50" negated="false">
+              <position x="80" y="150" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="21" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Permit</variable>
+            </contact>
+            <contact localId="23" height="30" width="50" negated="false">
+              <position x="210" y="150" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="22" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Running</variable>
+            </contact>
+            <contact localId="24" height="30" width="50" negated="false">
+              <position x="340" y="150" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="23" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>NoFault</variable>
+            </contact>
+            <contact localId="25" height="30" width="50" negated="false">
+              <position x="470" y="150" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="24" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>DiverterWindow</variable>
+            </contact>
+            <contact localId="26" height="30" width="50" negated="false">
+              <position x="600" y="150" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="25" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>DiverterRequest</variable>
+            </contact>
+            <coil localId="38" height="30" width="50" negated="false">
+              <position x="700" y="150" />
+              <connectionPointIn>
+                <relPosition x="0" y="20" />
+                <connection refLocalId="26" />
+              </connectionPointIn>
+              <connectionPointOut>
+                <relPosition x="50" y="20" />
+              </connectionPointOut>
+              <variable>Diverter</variable>
+            </coil>
+          </LD>
+        </body>
+      </pou>
+      <pou name="Conveyor" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="Entry" address="%MW0">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="ClassPresence" address="%MW1">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="TypeB" address="%MW2">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="ExitA" address="%MW3">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="ExitB" address="%MW4">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="AtB" address="%MW5">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="AtHome" address="%MW6">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="EStopSim" address="%MW7">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Empty" address="%MW8">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Heartbeat" address="%MW9">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="StartCmd" address="%MW16">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="StopCmd" address="%MW17">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="ResetCmd" address="%MW18">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Line" address="%MW32">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="PieceStep" address="%MW33">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Alarm" address="%MW34">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="CountA" address="%MW35">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="CountB" address="%MW36">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Total" address="%MW37">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Ready" address="%MW38">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Destination" address="%MW39">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="HeartbeatEcho" address="%MW40">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="ScanCounter" address="%MW41">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Recovery" address="%MW42">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="MotorStatus" address="%MW43">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="DiverterStatus" address="%MW44">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="PermitStatus" address="%MW45">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="HeartbeatStatus" address="%MW46">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Motor" address="%QX0.0">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="Diverter" address="%QX0.1">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="HbOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="HbSeen">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="MotorRequest">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DiverterRequest">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DiverterWindow">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Start">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Stop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="WasEntry">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="WasExitA">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="WasExitB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="EdgeEntry">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="EdgeA">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="EdgeB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Clean">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PositionOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Booted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="LastHeartbeat">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="NewFault">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Perm">
+              <type>
+                <derived name="PermissivesLD" />
+              </type>
+            </variable>
+            <variable name="Gate">
+              <type>
+                <derived name="OutputsLD" />
+              </type>
+            </variable>
+            <variable name="HbTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="ClassTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="ExitTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="ActTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="ClearTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="HomeTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:p>(* All command mailboxes are consumed in this scan, including rejected commands. *)
+Start := StartCmd &lt;&gt; 0; Stop := StopCmd &lt;&gt; 0; Reset := ResetCmd &lt;&gt; 0;
+StartCmd := 0; StopCmd := 0; ResetCmd := 0;
+ScanCounter := ScanCounter + 1;
+IF Heartbeat &lt;&gt; LastHeartbeat THEN HbSeen := TRUE; END_IF;
+HbTimer(IN := Heartbeat = LastHeartbeat, PT := T#1200ms);
+LastHeartbeat := Heartbeat;
+HbOK := HbSeen AND NOT HbTimer.Q;
+HeartbeatEcho := Heartbeat;
+Perm(EmergencyHealthy := EStopSim = 0, HeartbeatHealthy := HbOK);
+EdgeEntry := (Entry &lt;&gt; 0) AND NOT WasEntry;
+EdgeA := (ExitA &lt;&gt; 0) AND NOT WasExitA;
+EdgeB := (ExitB &lt;&gt; 0) AND NOT WasExitB;
+Clean := (Empty = 1) AND (Entry = 0) AND (ClassPresence = 0) AND
+         (ExitA = 0) AND (ExitB = 0) AND (AtHome = 1) AND (AtB = 0);
+PositionOK := ((Destination = 1) AND (AtHome = 1) AND (AtB = 0)) OR
+              ((Destination = 2) AND (AtB = 1) AND (AtHome = 0));
+
+(* Timers use IEC time, not a count of communications updates. *)
+ClassTimer(IN := (Line = 1) AND (PieceStep = 10), PT := T#3500ms);
+ActTimer(IN := (Line = 1) AND (PieceStep = 20), PT := T#1200ms);
+ExitTimer(IN := (Line = 1) AND (PieceStep = 30), PT := T#4500ms);
+ClearTimer(IN := (Line = 1) AND (PieceStep = 40), PT := T#1800ms);
+HomeTimer(IN := (Line = 1) AND (PieceStep = 50), PT := T#1200ms);
+NewFault := 0;
+IF NOT Booted THEN
+  Line := 0; PieceStep := 0; Alarm := 0; Recovery := 1; Booted := TRUE;
+  Start := FALSE; Reset := FALSE;
+END_IF;
+
+(* First cause priority: emergency, heartbeat, sensor/sequence, supervision. *)
+IF EStopSim &lt;&gt; 0 THEN NewFault := 1;
+ELSIF (Line = 1) AND NOT HbOK THEN NewFault := 2;
+ELSIF (Line = 1) AND (AtB &lt;&gt; 0) AND (AtHome &lt;&gt; 0) THEN NewFault := 10;
+ELSIF (Line = 1) AND EdgeEntry AND (PieceStep &lt;&gt; 0) THEN NewFault := 3;
+ELSIF (Line = 1) AND (((ExitA &lt;&gt; 0) OR (ExitB &lt;&gt; 0)) AND
+      ((PieceStep &lt;&gt; 30) AND (PieceStep &lt;&gt; 40))) THEN NewFault := 7;
+ELSIF (Line = 1) AND ((PieceStep = 30) OR (PieceStep = 40)) AND
+      (((Destination = 1) AND (ExitB &lt;&gt; 0)) OR
+       ((Destination = 2) AND (ExitA &lt;&gt; 0))) THEN NewFault := 7;
+ELSIF (Line = 1) AND ((PieceStep = 30) OR (PieceStep = 40)) AND NOT PositionOK THEN NewFault := 6;
+ELSIF ClassTimer.Q THEN NewFault := 4;
+ELSIF ExitTimer.Q THEN NewFault := 5;
+ELSIF ActTimer.Q THEN NewFault := 6;
+ELSIF ClearTimer.Q THEN NewFault := 9;
+ELSIF HomeTimer.Q THEN NewFault := 8;
+ELSIF (Line = 1) AND (PieceStep = 0) AND (ClassPresence &lt;&gt; 0) THEN NewFault := 3;
+END_IF;
+
+IF NewFault &lt;&gt; 0 THEN
+  IF Alarm = 0 THEN Alarm := NewFault; END_IF;
+  Line := 2; Recovery := 1;
+ELSIF Stop THEN
+  IF Alarm = 0 THEN Line := 0; END_IF;
+  Recovery := 1;
+ELSIF Reset THEN
+  IF Perm.Permit AND Clean THEN
+    Line := 0; PieceStep := 0; Alarm := 0; Recovery := 0; Destination := 0;
+  END_IF;
+ELSIF Start AND (Line = 0) AND (Recovery = 0) AND (Alarm = 0) AND Perm.Permit AND Clean THEN
+  Line := 1; PieceStep := 0;
+END_IF;
+
+IF Line = 1 THEN
+  CASE PieceStep OF
+    0: IF EdgeEntry THEN
+         IF (ExitA = 0) AND (ExitB = 0) AND (AtHome = 1) THEN PieceStep := 10;
+         ELSE NewFault := 3; END_IF;
+       END_IF;
+    10: IF ClassPresence = 1 THEN
+          IF TypeB = 0 THEN Destination := 1; ELSE Destination := 2; END_IF;
+          PieceStep := 20;
+        END_IF;
+    20: PositionOK := ((Destination = 1) AND (AtHome = 1) AND (AtB = 0)) OR
+                      ((Destination = 2) AND (AtB = 1) AND (AtHome = 0));
+        IF PositionOK THEN PieceStep := 30; END_IF;
+    30: IF ((Destination = 1) AND EdgeA) OR ((Destination = 2) AND EdgeB) THEN
+          IF Total = 65535 THEN NewFault := 11;
+          ELSE
+            IF Destination = 1 THEN CountA := CountA + 1;
+            ELSE CountB := CountB + 1; END_IF;
+            Total := Total + 1; PieceStep := 40;
+          END_IF;
+        END_IF;
+    40: IF (Empty = 1) AND (ExitA = 0) AND (ExitB = 0) AND
+               (ClassPresence = 0) AND (Entry = 0) THEN PieceStep := 50; END_IF;
+    50: IF (AtHome = 1) AND (AtB = 0) THEN PieceStep := 0; Destination := 0; END_IF;
+  END_CASE;
+END_IF;
+IF NewFault &lt;&gt; 0 THEN
+  IF Alarm = 0 THEN Alarm := NewFault; END_IF;
+  Line := 2; Recovery := 1;
+END_IF;
+(* Position faults are evaluated before the sequence, including confirmation/counting. *)
+MotorRequest := (PieceStep = 10) OR (PieceStep = 30) OR (PieceStep = 40);
+DiverterRequest := Destination = 2;
+DiverterWindow := (PieceStep = 20) OR (PieceStep = 30) OR (PieceStep = 40);
+Gate(Permit := Perm.Permit, Running := Line = 1, NoFault := Alarm = 0,
+     MotorRequest := MotorRequest, DiverterRequest := DiverterRequest,
+     DiverterWindow := DiverterWindow, Motor =&gt; Motor, Diverter =&gt; Diverter);
+IF (Line = 1) AND (PieceStep = 0) AND Clean THEN Ready := 1; ELSE Ready := 0; END_IF;
+IF Motor THEN MotorStatus := 1; ELSE MotorStatus := 0; END_IF;
+IF Diverter THEN DiverterStatus := 1; ELSE DiverterStatus := 0; END_IF;
+IF Perm.Permit THEN PermitStatus := 1; ELSE PermitStatus := 0; END_IF;
+IF HbOK THEN HeartbeatStatus := 1; ELSE HeartbeatStatus := 0; END_IF;
+WasEntry := Entry &lt;&gt; 0; WasExitA := ExitA &lt;&gt; 0; WasExitB := ExitB &lt;&gt; 0;
+</xhtml:p>
+          </ST>
+        </body>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Config0">
+        <resource name="Res0">
+          <task name="Main" priority="0" interval="T#20ms">
+            <pouInstance name="Inst0" typeName="Conveyor" />
+          </task>
+        </resource>
+      </configuration>
+    </configurations>
+  </instances>
+</project>

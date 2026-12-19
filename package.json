@@ -1,0 +1,12 @@
+{
+  "name": "plc-conveyor-automation",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test:hmi": "node scripts/hmi_e2e.cjs",
+    "test:hmi-comms": "node scripts/hmi_comms.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
