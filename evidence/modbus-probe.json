@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-19",
+  "runtime": "OpenPLC v3 b5d41356dab4aeadca0dd7ca64ba542f870b595d",
+  "program": "plc/probe.st",
+  "transport": "Modbus TCP 127.0.0.1:1502 -> container:502",
+  "input": {"iec": "%MW0", "function": 6, "protocol_index": 1024},
+  "output": {"iec": "%QX0.0", "function": 1, "protocol_index": 0},
+  "observed_write_read_pairs": [[0, 0], [1, 1], [0, 0]],
+  "passed": true
+}

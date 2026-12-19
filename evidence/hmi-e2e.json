@@ -1,0 +1,27 @@
+{
+  "runtime": "real OpenPLC v3 + native FUXA 1.2.9",
+  "scenarios": [
+    {
+      "name": "ABA through browser",
+      "deltaA": 2,
+      "deltaB": 1,
+      "deltaTotal": 3
+    },
+    {
+      "name": "jam, cause 4, no count, motor off"
+    },
+    {
+      "name": "clear, reset, explicit restart, confirmed B"
+    },
+    {
+      "name": "simulated emergency, retained piece, no automatic restart"
+    }
+  ],
+  "browserErrors": [],
+  "final": {
+    "a": 2,
+    "b": 2,
+    "total": 4
+  },
+  "passed": true
+}
