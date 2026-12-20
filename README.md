@@ -1,11 +1,11 @@
 # Esteira virtual de classificação com CLP
 
-Bancada de automação industrial para portfólio de Engenharia de Computação:
+Bancada de automação industrial:
 **OpenPLC executa LD/ST**, Python simula uma planta física com uma peça por vez e
 FUXA oferece a operação por Modbus TCP. Classifica tipos A/B em dois destinos,
 conta somente passagens confirmadas e trata falhas com recuperação controlada.
 
-**Sem hardware. A emergência é uma entrada exclusivamente simulada**, identificada
+**A emergência é uma entrada exclusivamente simulada**, identificada
 na IHM. Este projeto não comanda equipamentos reais e não implementa função de
 segurança industrial certificada. Serviços publicados somente em localhost.
 
@@ -287,16 +287,6 @@ docker compose --profile demo up -d --force-recreate
 
 O modo `--probe` aguarda Modbus sem exigir o mapa de estados/ScanCounter completo.
 O [probe.py](scripts/probe.py) só pode ser usado com [probe.st](plc/probe.st).
-
-## O que explicar em entrevista
-
-- Por que o CLP é a autoridade e a planta não conhece a decisão lógica de rota.
-- Composição LD/ST no mesmo scan e um único escritor das saídas finais.
-- Captura do tipo validada por presença, retenção do destino e contagem por evento.
-- Intertravamento de movimento/repouso, timeouts dimensionados e primeira causa.
-- Recuperação com peça retida, prioridade de parada e ausência de partida automática.
-- Heartbeat da planta versus conexão da IHM, mailboxes e base de endereçamento.
-- Diferença entre testes de modelo, runtime IEC real e teste visual ponta a ponta.
 
 ## Limitações e roadmap
 
