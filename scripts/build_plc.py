@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree as E
 
 ROOT = Path(__file__).resolve().parents[1]
+UTF8 = 'utf-8'
 NS = 'http://www.plcopen.org/xml/tc6_0201'
 E.register_namespace('', NS)
 E.register_namespace('xhtml', 'http://www.w3.org/1999/xhtml')
@@ -135,8 +136,8 @@ def build():
         variable(local, name, 'UINT', initial=0)
     for name, kind in [('Perm', 'PermissivesLD'), ('Gate', 'OutputsLD'), ('HbTimer', 'TON'), ('ClassTimer', 'TON'), ('ExitTimer', 'TON'), ('ActTimer', 'TON'), ('ClearTimer', 'TON'), ('HomeTimer', 'TON')]:
         variable(local, name, kind)
-    timing = json.loads((ROOT / 'config/timing.json').read_text())
-    code = (ROOT / 'plc/sequence.st.in').read_text()
+    timing = json.loads((ROOT / 'config/timing.json').read_text(encoding=UTF8))
+    code = (ROOT / 'plc/sequence.st.in').read_text(encoding=UTF8)
     for key, value in timing.items():
         code = code.replace('{{' + key + '}}', str(value))
     E.SubElement(node(node(pou, 'body'), 'ST'), '{http://www.w3.org/1999/xhtml}p').text = code
@@ -146,7 +147,7 @@ def build():
     node(task, 'pouInstance', name='Inst0', typeName='Conveyor')
     E.indent(root)
     E.ElementTree(root).write(ROOT / 'plc/project.xml', encoding='utf-8', xml_declaration=True)
-    with (ROOT / 'config/io.csv').open('w', newline='') as stream:
+    with (ROOT / 'config/io.csv').open('w', encoding=UTF8, newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['tag', 'type', 'direction', 'owner', 'iec', 'table', 'client_index', 'initial', 'description'])
         writer.writerows(rows)
@@ -184,7 +185,7 @@ def export():
     if errors:
         raise RuntimeError(errors)
     (ROOT / 'plc/generated').mkdir(exist_ok=True)
-    (ROOT / 'plc/generated/conveyor.st').write_text(''.join(chunk[0] for chunk in chunks))
+    (ROOT / 'plc/generated/conveyor.st').write_text(''.join(chunk[0] for chunk in chunks), encoding=UTF8)
     print('Official PLCGenerator export OK', warnings)
 
 

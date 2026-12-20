@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+UTF8 = 'utf-8'
 items = {}
 parts = []
 
@@ -67,14 +68,16 @@ def enum_text(tag, mapping, x, y, size=20):
 
 def main():
     tags = {}
-    for row in csv.DictReader((ROOT / 'config/io.csv').open()):
-        if row['table'] != 'holding':
-            continue  # The HMI never exposes writable physical output coils.
-        tag = row['tag']
-        writable = 1040 <= int(row['client_index']) <= 1052
-        tags[tag] = {'id': tag, 'name': tag, 'type': 'UInt16', 'memaddress': '400000',
-                     'address': str(int(row['client_index']) + 1), 'divisor': 1, 'format': 0,
-                     'access': 'RW' if writable else 'R'}
+    with (ROOT / 'config/io.csv').open(encoding=UTF8, newline='') as stream:
+        rows = csv.DictReader(stream)
+        for row in rows:
+            if row['table'] != 'holding':
+                continue  # The HMI never exposes writable physical output coils.
+            tag = row['tag']
+            writable = 1040 <= int(row['client_index']) <= 1052
+            tags[tag] = {'id': tag, 'name': tag, 'type': 'UInt16', 'memaddress': '400000',
+                         'address': str(int(row['client_index']) + 1), 'divisor': 1, 'format': 0,
+                         'access': 'RW' if writable else 'R'}
     rect(0, 0, 1280, 900, '#0c1526', 0)
     text(36, 42, 'CONVEYOR / LAB 01', 28, '#f3f7fc', 700)
     text(36, 70, 'Classificação de produtos · OpenPLC + Python + FUXA', 15)
@@ -160,7 +163,7 @@ def main():
                 'type': 'ModbusTCP', 'polling': 100, 'property': {'address': 'openplc', 'port': 502, 'slaveid': 1, 'timeout': 800}, 'tags': tags}},
                'server': server, 'hmi': {'views': [view], 'layout': {'start': 'conveyor', 'zoom': 'autoresize', 'navigation': {'mode': 'void', 'items': []}, 'header': {}}}}
     (ROOT / 'hmi').mkdir(exist_ok=True)
-    (ROOT / 'hmi/conveyor.fuxap').write_text(json.dumps(project, ensure_ascii=False, indent=2))
+    (ROOT / 'hmi/conveyor.fuxap').write_text(json.dumps(project, ensure_ascii=False, indent=2), encoding=UTF8)
     print('FUXA export generated:', len(items), 'native widgets')
 
 

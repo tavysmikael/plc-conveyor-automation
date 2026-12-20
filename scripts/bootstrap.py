@@ -3,6 +3,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+UTF8 = 'utf-8'
 REPOSITORIES = [
     ('OpenPLC_v3', 'https://github.com/thiagoralves/OpenPLC_v3.git', 'b5d41356dab4aeadca0dd7ca64ba542f870b595d'),
     ('OpenPLC_Editor', 'https://github.com/thiagoralves/OpenPLC_Editor.git', '2b4add40ec9bdb84d0768503ce26a6b7517268ba'),
@@ -10,7 +11,7 @@ REPOSITORIES = [
 
 
 def git(path, *args, capture=False):
-    return subprocess.run(['git', '-C', str(path), *args], check=True, text=True,
+    return subprocess.run(['git', '-C', str(path), *args], check=True, text=True, encoding=UTF8,
                           stdout=subprocess.PIPE if capture else None).stdout
 
 
