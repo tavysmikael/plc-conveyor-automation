@@ -9,7 +9,7 @@ from pathlib import Path
 from simulator.model import Plant
 from simulator.modbus import Link
 
-TIMING = json.loads((Path(__file__).resolve().parents[1] / 'config/timing.json').read_text())
+TIMING = json.loads((Path(__file__).resolve().parents[1] / 'config/timing.json').read_text(encoding='utf-8'))
 
 
 class Simulation:
